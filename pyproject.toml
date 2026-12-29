@@ -1,0 +1,21 @@
+[project]
+name = "jobpulse"
+version = "1.0.0"
+description = "Hybrid semantic job search with a stateful, grounded LLM agent"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = ["minilm: needs sentence-transformers and cached MiniLM weights"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_eval_set.py" = ["E501"]

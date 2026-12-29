@@ -1,0 +1,23 @@
+services:
+  jobpulse:
+    build:
+      context: .
+      args:
+        INSTALL_MINILM: ${INSTALL_MINILM:-0}
+    image: jobpulse:latest
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local-hash}
+      LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - results:/app/results
+    restart: unless-stopped
+
+volumes:
+  results:

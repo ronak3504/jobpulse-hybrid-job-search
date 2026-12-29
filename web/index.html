@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobPulse</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>JobPulse</h1>
+    <div role="tablist" aria-label="Views" class="tabs">
+      <button role="tab" id="tab-work" aria-controls="view-work" aria-selected="true">Workspace</button>
+      <button role="tab" id="tab-eval" aria-controls="view-eval" aria-selected="false" tabindex="-1">Evaluation</button>
+    </div>
+    <p id="health" class="muted" role="status">Connecting…</p>
+  </header>
+
+  <main id="view-work" role="tabpanel" aria-labelledby="tab-work" class="work">
+    <section class="chat" aria-label="Conversation">
+      <div class="row">
+        <h2>Your preferences</h2>
+        <button id="new-session" type="button" class="quiet">New session</button>
+      </div>
+      <ul id="prefs" class="chips"></ul>
+      <ol id="thread" class="thread" aria-live="polite"></ol>
+      <form id="composer">
+        <fieldset class="modes">
+          <legend class="sr">Input mode</legend>
+          <label><input type="radio" name="kind" value="chat" checked> Chat</label>
+          <label><input type="radio" name="kind" value="search"> Search only</label>
+          <label id="ranker" hidden>Ranker
+            <select id="mode">
+              <option value="hybrid">Hybrid (RRF)</option>
+              <option value="bm25">BM25 only</option>
+              <option value="dense">FAISS only</option>
+            </select>
+          </label>
+        </fieldset>
+        <label class="sr" for="message">Message</label>
+        <textarea id="message" rows="3" maxlength="2000" required
+          placeholder="Remote data engineer in Germany with Spark, at least $90k"></textarea>
+        <button id="send" type="submit" class="primary">Send</button>
+      </form>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <div class="row">
+        <h2 id="results-title">Ranked jobs</h2>
+        <button id="toggle-json" type="button" class="quiet" aria-expanded="false" aria-controls="inspector">Show JSON inspector</button>
+      </div>
+      <div id="latency"></div>
+      <section id="inspector" hidden aria-label="JSON inspector">
+        <p id="badge"></p>
+        <h3>Tool calls</h3>
+        <ol id="trace" class="trace"></ol>
+        <h3>Response</h3>
+        <pre id="json" tabindex="0"></pre>
+      </section>
+      <ol id="cards" class="cards"></ol>
+    </section>
+  </main>
+
+  <main id="view-eval" role="tabpanel" aria-labelledby="tab-eval" class="eval" hidden>
+    <div class="row">
+      <h2>Latest evaluation</h2>
+      <div class="controls">
+        <label>Queries
+          <select id="limit"><option value="">All 40</option><option>20</option><option>10</option></select>
+        </label>
+        <button id="run-eval" type="button" class="primary">Run evaluation</button>
+      </div>
+    </div>
+    <p id="eval-status" class="muted" role="status"></p>
+    <div id="report"></div>
+  </main>
+</body>
+</html>
